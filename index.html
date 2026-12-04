@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr" data-variant="main">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MELA-31 — Séminaire." />
+  <title>MELA-31 — Séminaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body class="grain">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">
+        <img class="logo__img" src="images/verre.png" alt="" width="32" height="32" />
+        <span class="logo__text">MELA-31</span>
+      </a>
+      <nav class="nav">
+        <a href="#comment">Comment ça marche</a>
+        <a href="#chiffres">Chiffres</a>
+        <a href="#carte">Carte</a>
+        <a href="#classement">Classement</a>
+      </nav>
+      <a href="#" class="btn-primary header__cta">Créer un compte</a>
+
+      <!-- Menu burger (téléphone) -->
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#chiffres">Chiffres</a>
+      <a href="#carte">Carte</a>
+      <a href="#classement">Classement</a>
+      <a href="#" class="btn-primary">Créer un compte</a>
+    </nav>
+  </header>
+
+  <!-- BOUTEILLES 3D : fixes à l'écran pendant tout le défilement -->
+  <div class="viewer" id="viewer">
+    <div class="halo"></div>
+    <div id="bottle" class="bottle" aria-label="Bouteilles en 3D, glisser pour tourner"></div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="intro">
+            <h1 class="hero__title serif">
+              <span class="line"><span class="word">SEMINAIRE</span></span>
+              <span class="line"><span class="word italic accent" style="--d:.2s">MELA 31</span></span>
+            </h1>
+            <div class="fade-in" style="--d:.45s">
+              <p class="intro__text">Qui seront ceux qui boiront tout au long de ce mois de décembre&nbsp;?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMENT ÇA MARCHE -->
+    <section id="comment" class="how">
+      <div class="container"><div class="col">
+        <h2 class="h2 serif">Comment ça marche&nbsp;?</h2>
+        <p class="how__intro">Le fonctionnement de la plateforme en quatre étapes.</p>
+
+        <div class="how__grid">
+          <article class="step reveal">
+            <p class="step__num">01</p>
+            <h3 class="step__title">Rejoins la communauté</h3>
+            <p class="step__text">Crée ton compte et retrouve tes amis sur la plateforme.</p>
+          </article>
+
+          <article class="step reveal" style="--d:.08s">
+            <p class="step__num">02</p>
+            <h3 class="step__title">Partage ton moment</h3>
+            <p class="step__text">Publie une photo de ta boisson et indique, si tu le souhaites, où tu te trouves.</p>
+          </article>
+
+          <article class="step reveal" style="--d:.16s">
+            <p class="step__num">03</p>
+            <h3 class="step__title">Consulte les participations</h3>
+            <p class="step__text">Retrouve les membres qui ont participé et découvre le bilan de chaque jour.</p>
+          </article>
+
+          <article class="step reveal" style="--d:.24s">
+            <p class="step__num">04</p>
+            <h3 class="step__title">Discute avec tes proches</h3>
+            <p class="step__text">Échange avec tes proches sur la plateforme pour vous retrouver.</p>
+          </article>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- LA COMMUNAUTÉ EN CHIFFRES -->
+    <section id="chiffres" class="block">
+      <div class="container">
+        <div class="col">
+          <h2 class="h2 serif">La communauté en chiffres</h2>
+          <p class="block__intro">Mis à jour au fil des participations de décembre.</p>
+          <dl class="stats">
+            <div class="stat"><dt>Membres inscrits</dt><dd data-count="1248">0</dd></div>
+            <div class="stat"><dt>Participations enregistrées</dt><dd data-count="8732">0</dd></div>
+            <div class="stat"><dt>Photos partagées</dt><dd data-count="5416">0</dd></div>
+            <div class="stat"><dt>Rencontres organisées</dt><dd data-count="96">0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- OÙ SE RETROUVE LA COMMUNAUTÉ -->
+    <section id="carte" class="block">
+      <div class="container">
+        <div class="col">
+          <h2 class="h2 serif">Où se retrouve la communauté&nbsp;?</h2>
+          <p class="block__intro">Les lieux de participation partagés volontairement par les membres. Clique sur un point pour voir ses publications.</p>
+          <div class="map" id="map" aria-label="Carte de Kinshasa"></div>
+          <div class="posts" id="posts" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSEMENT -->
+    <section id="classement" class="block">
+      <div class="container">
+        <div class="col">
+          <h2 class="h2 serif">Le classement de la communauté</h2>
+          <p class="block__intro">Les plus réguliers du mois, et l'activité de la semaine.</p>
+
+          <div class="board">
+            <div class="board__panel">
+              <h3 class="board__title">Membres les plus actifs</h3>
+              <table class="rank">
+                <thead><tr><th>#</th><th>Membre</th><th>Jours</th><th>Particip.</th></tr></thead>
+                <tbody id="rankBody"></tbody>
+              </table>
+            </div>
+            <div class="board__panel">
+              <h3 class="board__title">Participations de la semaine</h3>
+              <div class="week" id="week"></div>
+              <p class="week__total" id="weekTotal"></p>
+            </div>
+          </div>
+
+          <a href="#" class="btn-primary board__cta">Voir le classement</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <img class="logo__img" src="images/verre.png" alt="" width="32" height="32" />
+            <span class="logo__text">MELA-31</span>
+          </a>
+          <p class="footer-brand__text">La plateforme du séminaire MELA&nbsp;31&nbsp;: partage tes moments du mois de décembre, retrouve tes amis et suis les participations de la communauté.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Navigation du pied de page">
+          <p class="footer-links__title">Navigation</p>
+          <a href="#top">Accueil</a>
+          <a href="#carte">Participations</a>
+          <a href="#comment">Fonctionnement</a>
+        </nav>
+
+        <nav class="footer-links" aria-label="Informations légales">
+          <p class="footer-links__title">Informations</p>
+          <a href="#">Conditions d'utilisation</a>
+          <a href="#">Politique de confidentialité</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__inner">
+        <span>© <span id="year"></span> MELA-31</span>
+        <span>Design par Prospere Engeba</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
